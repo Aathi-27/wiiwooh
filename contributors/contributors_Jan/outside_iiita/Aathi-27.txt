@@ -1,0 +1,10 @@
+Name: Aathithya Arasu S
+GitHub Username: Aathi-27
+Discord: aathithya_24937
+College / Year: St. Joseph's College of Engineering, Chennai / 4th Year
+Devices you can test on (phone model + browser): iPhone 14 (Safari)
+Something interesting about me: I learn by building. I put together a multimodal RAG system on my own, and I spend my free time hunting bugs in open-source repos.
+
+Quick Question :
+If you could save one avenger from doomsday who will it be ?
+Iron Man. He is the one who always pays the price when it counts.
