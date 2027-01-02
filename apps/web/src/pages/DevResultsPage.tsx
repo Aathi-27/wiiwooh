@@ -102,6 +102,7 @@ export default function DevResultsPage() {
         results={scenario.results}
         modeLabel="Fruit Slash / Party"
         roomCode="W7K9"
+        joinUrl={`${window.location.origin}/play?room=W7K9`}
         onBackToLobby={() => setLobbyHits((hits) => hits + 1)}
         onPlayAgain={() => setActive(SCENARIOS[0].key)}
       />

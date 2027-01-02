@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { QRCodeSVG } from "qrcode.react";
+import { WiiwoohLogoMark } from "../controller/WiiwoohBrand";
 
 export type ResultsPlayer = {
   id: string;
@@ -22,6 +24,8 @@ type ResultsScreenProps = {
   onPlayAgain?: () => void;
   /** Optional room code shown in the header chip. */
   roomCode?: string;
+  /** Optional join URL for the header QR code; the QR is hidden without it. */
+  joinUrl?: string;
 };
 
 type Row = {
@@ -197,6 +201,7 @@ export default function ResultsScreen({
   modeLabel,
   onPlayAgain,
   roomCode,
+  joinUrl,
 }: ResultsScreenProps) {
   // No result rows at all is an empty round, not a 0-0 tie between everyone.
   const hasAnyResult = (results ?? []).some((result) => result && typeof result.playerId === "string");
@@ -212,11 +217,21 @@ export default function ResultsScreen({
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-8 pb-12 pt-8 lg:px-16">
       <header className="flex items-center justify-between border-b border-[#232842] pb-5">
-        <span className="font-pixel text-lg tracking-[0.06em] text-ink">wiiwooh</span>
+        <span className="flex items-center gap-3">
+          <WiiwoohLogoMark className="size-9" />
+          <span className="font-pixel text-lg tracking-[0.06em] text-ink">wiiwooh</span>
+        </span>
         {roomCode && (
-          <span className="flex items-center gap-3 rounded-xl border border-[#232842] bg-[#121526] px-4 py-2">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Room code</span>
-            <span className="font-mono text-lg font-bold tracking-[0.14em] text-ink">{roomCode}</span>
+          <span className="flex items-center gap-4 rounded-xl border border-[#232842] bg-[#121526] p-2 pr-5">
+            {joinUrl && (
+              <span className="rounded-md bg-[#F4F6FA] p-1.5">
+                <QRCodeSVG value={joinUrl} size={44} bgColor="#F4F6FA" level="M" />
+              </span>
+            )}
+            <span className="flex flex-col">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Room code</span>
+              <span className="font-mono text-lg font-bold tracking-[0.14em] text-ink">{roomCode}</span>
+            </span>
           </span>
         )}
       </header>
